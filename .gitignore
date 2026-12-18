@@ -1,5 +1,5 @@
 # Repo-wide ignores. Patterns are unanchored so they apply in every
-# sub-project (nagshead-web/, docs/, and any future app folders).
+# sub-project (nagsheadgarthmyl-web/, docs/, and any future app folders).
 
 # dependencies
 node_modules/
