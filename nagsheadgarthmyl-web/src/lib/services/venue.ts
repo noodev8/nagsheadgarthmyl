@@ -29,6 +29,10 @@ import {
 const API_URL = process.env.API_URL || 'http://localhost:3017'
 const VENUE_ID = process.env.VENUE_ID || '1'
 
+// How long (seconds) API responses are reused before being refreshed.
+// Admin changes show on the site within about this long, with no rebuild.
+const REVALIDATE_SECONDS = 300
+
 // Helper to call the API
 async function apiCall<T>(endpoint: string, body: object): Promise<T | null> {
   try {
@@ -36,7 +40,7 @@ async function apiCall<T>(endpoint: string, body: object): Promise<T | null> {
       method: 'POST',
       headers: { 'Content-Type': 'application/json' },
       body: JSON.stringify(body),
-      cache: 'force-cache',
+      next: { revalidate: REVALIDATE_SECONDS },
     })
     const data = await response.json()
     if (data.return_code === 'SUCCESS') {
