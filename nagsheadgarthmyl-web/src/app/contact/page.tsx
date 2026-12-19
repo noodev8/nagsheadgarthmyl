@@ -123,6 +123,11 @@ export default async function ContactPage() {
               <h2 className="text-2xl font-serif text-stone-900 mb-6">
                 Opening Hours
               </h2>
+              {hours.specialNotice?.trim() && (
+                <p className="mb-6 border-l-4 border-[#7A1B1B] bg-stone-100 px-4 py-3 font-medium text-stone-900">
+                  {hours.specialNotice.trim()}
+                </p>
+              )}
               <ul className="space-y-3">
                 {hours.regular.map((day) => (
                   <li

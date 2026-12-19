@@ -43,6 +43,11 @@ export function Footer({ venue, hours }: FooterProps) {
           {/* Opening Hours */}
           <div>
             <h3 className="text-lg font-serif text-white mb-4">Opening Hours</h3>
+            {hours?.specialNotice?.trim() && (
+              <p className="mb-3 border-l-2 border-stone-400 pl-3 text-sm font-medium text-white">
+                {hours.specialNotice.trim()}
+              </p>
+            )}
             {hours ? (
               <ul className="space-y-1 text-sm">
                 {hours.regular.map((day) => (
