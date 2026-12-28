@@ -27,6 +27,8 @@ export async function generateMetadata(): Promise<Metadata> {
     metadataBase: new URL(SITE_URL),
     // Each page names its own address as the main one
     alternates: { canonical: './' },
+    // Proves to Google Search Console that the site is ours. Keep it: Google rechecks.
+    verification: { google: 'x4YvEn7gJKFtHYlyOnlCKw3hK-1InqsObb-8oUyl4CQ' },
     title: { default: `${venue.name} | Garthmyl, Montgomery`, template: `%s | ${venue.name}, Garthmyl` },
     description: SITE_DESCRIPTION,
   }
