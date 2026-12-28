@@ -3,6 +3,8 @@ import { Playfair_Display, Source_Sans_3 } from 'next/font/google'
 import './globals.css'
 import { Header, Footer } from '@/components/layout'
 import { getVenueInfo, getOpeningHours, getAccommodation } from '@/lib/services/venue'
+import { SITE_URL } from '@/lib/site'
+import { venueJsonLd } from '@/lib/structured-data'
 
 const playfair = Playfair_Display({
   variable: '--font-playfair',
@@ -16,12 +18,17 @@ const sourceSans = Source_Sans_3({
   display: 'swap',
 })
 
+const SITE_DESCRIPTION =
+  'A Grade 2 listed former coaching inn offering award-winning dining and luxury 5-star accommodation in the heart of the Welsh countryside.'
+
 export async function generateMetadata(): Promise<Metadata> {
   const venue = await getVenueInfo()
   return {
-    title: `${venue.name} | Garthmyl, Montgomery`,
-    description:
-      'A Grade 2 listed former coaching inn offering award-winning dining and luxury 5-star accommodation in the heart of the Welsh countryside.',
+    metadataBase: new URL(SITE_URL),
+    // Each page names its own address as the main one
+    alternates: { canonical: './' },
+    title: { default: `${venue.name} | Garthmyl, Montgomery`, template: `%s | ${venue.name}, Garthmyl` },
+    description: SITE_DESCRIPTION,
   }
 }
 
@@ -35,6 +42,9 @@ export default async function RootLayout({
     getOpeningHours(),
     getAccommodation(),
   ])
+
+  // '<' is escaped so text typed in the admin can't break out of the script tag
+  const jsonLd = JSON.stringify(venueJsonLd(venue, hours, SITE_DESCRIPTION)).replace(/</g, '\\u003c')
 
   return (
     <html lang="en" className="overflow-x-hidden">
@@ -50,6 +60,7 @@ export default async function RootLayout({
           <main className="flex-grow">{children}</main>
           <Footer venue={venue} hours={hours} />
         </div>
+        <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
       </body>
     </html>
   )

@@ -1,9 +1,16 @@
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { AccommodationHeroCarousel } from '@/components/accommodation'
 import { HexagonPattern } from '@/components/ui'
 import { getVenueInfo } from '@/lib/services/venue'
 import { siteConfig } from '@/lib/config'
+
+export const metadata: Metadata = {
+  title: 'Rooms and Accommodation',
+  description:
+    'Eight ensuite bedrooms in a pet-friendly, Grade II listed former coaching inn at Garthmyl, Mid Wales. Awarded five stars by the AA and Visit Wales.',
+}
 
 export default async function AccommodationPage() {
   const venue = await getVenueInfo()

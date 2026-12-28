@@ -1,8 +1,15 @@
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import Link from 'next/link'
 import { HexagonPattern } from '@/components/ui'
 import { siteConfig } from '@/lib/config'
 import { getVenueInfo } from '@/lib/services/venue'
+
+export const metadata: Metadata = {
+  title: 'Restaurant and Bar',
+  description:
+    'Homemade food using the best local produce, with beers from local breweries, in an oak-beamed restaurant with a terraced garden at Garthmyl, Mid Wales.',
+}
 
 export default async function RestaurantPage() {
   const venue = await getVenueInfo()

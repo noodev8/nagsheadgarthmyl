@@ -1,7 +1,14 @@
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import { getRegularMenus, getVenueInfo } from '@/lib/services/venue'
 import { HexagonPattern } from '@/components/ui'
 import { MenuSelection } from './MenuSelection'
+
+export const metadata: Metadata = {
+  title: 'Menus and Sunday Lunch',
+  description:
+    'See the current menus at The Nags Head Inn, Garthmyl, including our popular Sunday lunch. Fresh, local and homemade, with an AA Rosette.',
+}
 
 export default async function MenusPage() {
   const [menus, venue] = await Promise.all([

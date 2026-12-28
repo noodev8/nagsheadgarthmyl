@@ -1,7 +1,14 @@
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import { ExploreHeroCarousel } from '@/components/explore'
 import { HexagonPattern } from '@/components/ui'
 import { getVenueInfo } from '@/lib/services/venue'
+
+export const metadata: Metadata = {
+  title: 'Things To Do in Mid Wales',
+  description:
+    'Walks, cycling, castles and days out near The Nags Head Inn, including the Montgomeryshire Canal, Powis Castle and Lake Vyrnwy.',
+}
 
 type Attraction = {
   name: string

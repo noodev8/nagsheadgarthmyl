@@ -1,7 +1,14 @@
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import { GalleryGrid } from '@/components/gallery'
 import { getVenueInfo, getGalleryImages } from '@/lib/services/venue'
 import { siteConfig } from '@/lib/config'
+
+export const metadata: Metadata = {
+  title: 'Gallery',
+  description:
+    'Photos of The Nags Head Inn at Garthmyl: the restaurant, the bedrooms and the inn itself.',
+}
 
 const BATCH_SIZE = 12
 

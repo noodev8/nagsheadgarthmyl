@@ -1,6 +1,13 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import { getEventMenus } from '@/lib/services/venue'
 import { Menu, DietaryTag } from '@/types'
+
+export const metadata: Metadata = {
+  title: 'Special Events',
+  description:
+    'Special occasion menus and events at The Nags Head Inn, Garthmyl, Mid Wales.',
+}
 
 const dietaryLabels: Record<DietaryTag, string> = {
   vegetarian: 'V',

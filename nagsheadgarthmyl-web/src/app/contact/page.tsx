@@ -1,5 +1,12 @@
+import type { Metadata } from 'next'
 import Image from 'next/image'
 import { getVenueInfo, getOpeningHours } from '@/lib/services/venue'
+
+export const metadata: Metadata = {
+  title: 'Contact and Opening Hours',
+  description:
+    'Find The Nags Head Inn at Garthmyl, Montgomery, Powys SY15 6RS. Opening hours, phone, email and how to book a table or a room.',
+}
 
 export default async function ContactPage() {
   const [venue, hours] = await Promise.all([getVenueInfo(), getOpeningHours()])
