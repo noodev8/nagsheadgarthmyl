@@ -1,9 +1,14 @@
+import type { Metadata } from 'next'
 import Link from 'next/link'
 import Image from 'next/image'
 import { HeroCarousel } from '@/components/home'
 import { HexagonPattern } from '@/components/ui'
 import { siteConfig } from '@/lib/config'
 import { getVenueInfo } from '@/lib/services/venue'
+
+// Set here because Vercel calls this page /index when it refreshes it, which the
+// layout's './' would pass on to Google as the main address.
+export const metadata: Metadata = { alternates: { canonical: '/' } }
 
 export default async function HomePage() {
   const venue = await getVenueInfo()
