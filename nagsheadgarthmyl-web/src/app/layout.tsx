@@ -1,5 +1,6 @@
 import type { Metadata } from 'next'
 import { Playfair_Display, Source_Sans_3 } from 'next/font/google'
+import Script from 'next/script'
 import './globals.css'
 import { Header, Footer } from '@/components/layout'
 import { getVenueInfo, getOpeningHours, getAccommodation } from '@/lib/services/venue'
@@ -63,6 +64,8 @@ export default async function RootLayout({
           <Footer venue={venue} hours={hours} />
         </div>
         <script type="application/ld+json" dangerouslySetInnerHTML={{ __html: jsonLd }} />
+        {/* Counts visits: totals only, no cookies. See VISITS.md in the Venue Manager docs. */}
+        <Script src="https://venuemanager.noodev8.com/api/visits/count.js" />
       </body>
     </html>
   )

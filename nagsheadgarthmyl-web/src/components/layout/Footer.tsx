@@ -124,6 +124,7 @@ export function Footer({ venue, hours }: FooterProps) {
         {/* Copyright */}
         <div className="mt-8 pt-8 border-t border-stone-700 text-center text-sm">
           <p>&copy; {currentYear} {venue.name}. All rights reserved.</p>
+          <p className="mt-2 text-stone-400">We count visits to this website. No cookies, and nothing about you.</p>
           <p className="mt-2 text-stone-500">
             Website by{' '}
             <a
