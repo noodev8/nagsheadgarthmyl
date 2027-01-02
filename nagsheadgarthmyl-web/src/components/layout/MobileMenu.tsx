@@ -3,23 +3,16 @@
 import { useState } from 'react'
 import Link from 'next/link'
 import { usePathname } from 'next/navigation'
-
-const navigation = [
-  { name: 'Home', href: '/' },
-  { name: 'Accommodation', href: '/accommodation' },
-  { name: 'Restaurant', href: '/restaurant' },
-  { name: 'Menus', href: '/menus' },
-  { name: 'Gallery', href: '/gallery' },
-  { name: 'Explore', href: '/explore' },
-  { name: 'Contact', href: '/contact' },
-]
+import { getNavigation } from './navigation'
 
 interface MobileMenuProps {
   venueName: string
   bookingUrl?: string
+  hasSpecials: boolean
 }
 
-export function MobileMenu({ venueName, bookingUrl }: MobileMenuProps) {
+export function MobileMenu({ venueName, bookingUrl, hasSpecials }: MobileMenuProps) {
+  const navigation = getNavigation(hasSpecials)
   const [isOpen, setIsOpen] = useState(false)
   const pathname = usePathname()
 

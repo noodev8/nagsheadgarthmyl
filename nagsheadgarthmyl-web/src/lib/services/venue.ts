@@ -10,6 +10,7 @@ import {
   OpeningHours,
   Menu,
   MenuImage,
+  Special,
   Accommodation,
   Attraction,
   GalleryResponse,
@@ -128,6 +129,28 @@ export async function getEventMenus(): Promise<Menu[]> {
 export async function getMenuBySlug(slug: string): Promise<Menu | null> {
   const menus = await getMenus()
   return menus.find(m => m.slug === slug) || null
+}
+
+// =============================================================================
+// SPECIALS
+// =============================================================================
+
+/**
+ * Current specials, in the order set in the admin. Empty when there are none or
+ * the API can't be reached: the links to the page then hide themselves.
+ */
+export async function getSpecials(): Promise<Special[]> {
+  const data = await apiCall<{ return_code: string; specials: Special[] }>(
+    '/api/specials/get_specials',
+    { venue_id: parseInt(VENUE_ID) }
+  )
+  return (data?.specials || [])
+    .filter(special => special.isActive !== false)
+    .map(special => ({
+      ...special,
+      images: [...(special.images || [])].sort((a, b) => a.sortOrder - b.sortOrder),
+    }))
+    .sort((a, b) => a.sortOrder - b.sortOrder)
 }
 
 // =============================================================================

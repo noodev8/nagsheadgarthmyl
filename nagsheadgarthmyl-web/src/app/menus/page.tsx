@@ -1,6 +1,7 @@
 import type { Metadata } from 'next'
 import Image from 'next/image'
-import { getRegularMenus, getVenueInfo } from '@/lib/services/venue'
+import Link from 'next/link'
+import { getRegularMenus, getSpecials, getVenueInfo } from '@/lib/services/venue'
 import { HexagonPattern } from '@/components/ui'
 import { MenuSelection } from './MenuSelection'
 
@@ -11,9 +12,10 @@ export const metadata: Metadata = {
 }
 
 export default async function MenusPage() {
-  const [menus, venue] = await Promise.all([
+  const [menus, venue, specials] = await Promise.all([
     getRegularMenus(),
     getVenueInfo(),
+    getSpecials(),
   ])
 
   return (
@@ -69,6 +71,14 @@ export default async function MenusPage() {
       <section className="py-12 lg:py-16 bg-stone-100">
         <div className="mx-auto max-w-5xl px-4 sm:px-6 lg:px-8">
           <MenuSelection menus={menus} />
+          {specials.length > 0 && (
+            <p className="mt-8 text-center text-stone-600">
+              We also have specials on at the moment.{' '}
+              <Link href="/specials" className="font-medium text-[#7A1B1B] underline underline-offset-4 hover:text-[#5C1414]">
+                See our specials
+              </Link>
+            </p>
+          )}
         </div>
       </section>
 

@@ -3,7 +3,7 @@ import { Playfair_Display, Source_Sans_3 } from 'next/font/google'
 import Script from 'next/script'
 import './globals.css'
 import { Header, Footer } from '@/components/layout'
-import { getVenueInfo, getOpeningHours, getAccommodation } from '@/lib/services/venue'
+import { getVenueInfo, getOpeningHours, getAccommodation, getSpecials } from '@/lib/services/venue'
 import { SITE_URL } from '@/lib/site'
 import { venueJsonLd } from '@/lib/structured-data'
 
@@ -40,10 +40,11 @@ export default async function RootLayout({
 }: Readonly<{
   children: React.ReactNode
 }>) {
-  const [venue, hours, accommodation] = await Promise.all([
+  const [venue, hours, accommodation, specials] = await Promise.all([
     getVenueInfo(),
     getOpeningHours(),
     getAccommodation(),
+    getSpecials(),
   ])
 
   // '<' is escaped so text typed in the admin can't break out of the script tag
@@ -59,6 +60,7 @@ export default async function RootLayout({
             venueName={venue.name}
             bookingUrl={accommodation?.bookingUrl}
             transparent
+            hasSpecials={specials.length > 0}
           />
           <main className="flex-grow">{children}</main>
           <Footer venue={venue} hours={hours} />
